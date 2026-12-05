@@ -44,7 +44,7 @@ nav a.on{background:var(--pandan);color:var(--pandanInk)}
 .hero{background:var(--pandan);color:var(--pandanInk)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero p.lead{font-size:24px;line-height:1.6;margin-top:18px;color:#dcefe2}
-.role{display:inline-block;margin-top:22px;background:#fff;color:#1f6b45;font-family:Mitr,sans-serif;font-size:22px;padding:8px 20px;border-radius:12px}
+.role{display:inline-block;margin:22px 12px 0 0;background:#fff;color:#1f6b45;font-family:Mitr,sans-serif;font-size:22px;padding:8px 20px;border-radius:12px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:30px}
 .fig{background:rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
 .fig b{display:block;font-family:Mitr,sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1.15}
@@ -110,11 +110,15 @@ nav a.on{background:var(--pandan);color:var(--pandanInk)}
 .skill{border-left:6px solid var(--pink);background:var(--card);border-radius:4px 18px 18px 4px;padding:18px 22px}
 .skill h3{margin-bottom:6px}
 .skill p{margin:0;color:var(--soft);font-size:19px}
-.pdf{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0 12px;vertical-align:top;min-height:48px;padding:8px 22px;border-radius:12px;border:2px solid #fff;color:#fff;text-decoration:none;font-family:Mitr,sans-serif;font-size:20px}
+.pdf{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;vertical-align:top;min-height:48px;padding:8px 22px;border-radius:12px;border:2px solid #fff;color:#fff;text-decoration:none;font-family:Mitr,sans-serif;font-size:20px}
 .pdf svg{width:22px;height:22px}
 .pdf:hover,.pdf:focus-visible{background:#fff;color:#1f6b45;outline:none}
 @page{size:A4;margin:10mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{zoom:.72!important;font-size:18px}nav,.fs,.tools,.pdf,#lb,.feat .n{display:none!important}.layer{animation:none}.card,.ux div,.month,.duty li,.feat details,.shot,.skill{break-inside:avoid}h2{break-after:avoid}.shot button{cursor:auto}}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media print{.rv{opacity:1!important;transform:none!important;transition:none!important}}
 footer{background:var(--pandan);color:var(--pandanInk);font-size:18px}
 footer p{margin:0}
 .fs{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
@@ -283,6 +287,12 @@ const setFs=v=>{fs=Math.min(140,Math.max(90,v));document.body.style.zoom=fs/100;
 setFs(fs);
 $("fsUp").addEventListener("click",()=>setFs(fs+10));
 $("fsDown").addEventListener("click",()=>setFs(fs-10));
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&location.hash!=="#print"){
+const items=document.querySelectorAll("section h2,section .wrap>p,.card,.ux>div,.month,.duty li,.feat details,.shot,.skill,.tools");
+const reveal=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");reveal.unobserve(e.target)}},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+items.forEach(el=>{const i=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",(i%4)*90+"ms");el.classList.add("rv");reveal.observe(el)});
+addEventListener("beforeprint",()=>items.forEach(el=>el.classList.add("in")));
+}
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))},{rootMargin:"-40% 0px -55% 0px"});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)spy.observe(t)});
