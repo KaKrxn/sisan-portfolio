@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio สีสรรค์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday showcase, warm and calm, easy to read for every age
+   IDEA a layered Thai dessert (khanom chan): each layer is one part of the game
+   PICTURE the layered dessert block, thicker layers for the parts with more work
+   COLOUR white / deep pandan green band, butterfly-pea blue support, pink accent
+   TYPE Mitr for titles, Sarabun for body, large sizes (body 20px)
+   LAYOUT green first band: title + key facts left, dessert right; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a15);
+--ink:light-dark(#14211b,#eef5ef);
+--soft:light-dark(#4a5a52,#b9c8be);
+--pandan:light-dark(#1f6b45,#173f2b);
+--pandanInk:#f4fbf6;
+--pea:light-dark(#2d4fb3,#8fa8ff);
+--pink:light-dark(#d23f78,#ff7fae);
+--card:light-dark(#f3f8f4,#16241d);
+--line:light-dark(#d7e3da,#2a3d33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+h3{font-size:24px;font-weight:500}
+p{margin:0 0 16px;max-width:42em}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,18px)}
+.alt{background:var(--card)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,18px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:19px;font-weight:600;padding:10px 18px;border-radius:999px;min-height:48px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+nav a.on{background:var(--pandan);color:var(--pandanInk)}
+.hero{background:var(--pandan);color:var(--pandanInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:24px;line-height:1.6;margin-top:18px;color:#dcefe2}
+.role{display:inline-block;margin-top:22px;background:#fff;color:#1f6b45;font-family:Mitr,sans-serif;font-size:22px;padding:8px 20px;border-radius:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:30px}
+.fig{background:rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.fig b{display:block;font-family:Mitr,sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1.15}
+.fig span{font-size:18px;color:#dcefe2}
+.cake{background:rgba(0,0,0,.18);border-radius:24px;padding:22px}
+.cake h3{color:#fff;margin-bottom:4px}
+.cake .note{font-size:17px;color:#cfe6d6;margin-bottom:14px}
+.layer em{font-style:normal;white-space:nowrap}
+.feat .cnt{font-family:Mitr,sans-serif;font-size:20px;color:var(--soft);white-space:nowrap}
+.layer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;color:#15201a;font-weight:700;font-size:18px;border-bottom:2px solid rgba(255,255,255,.55);transform-origin:left;animation:pour .7s ease-out both}
+.layer:first-child{border-radius:14px 14px 0 0}
+.layer:last-child{border-radius:0 0 14px 14px;border-bottom:0}
+@keyframes pour{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.layer{animation:none}html{scroll-behavior:auto}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--soft);font-size:19px}
+.ux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px}
+.ux div{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--pea);border-radius:18px;padding:22px}
+.ux h3{margin-bottom:6px}
+.ux p{margin:0;color:var(--soft);font-size:19px}
+.months{display:grid;gap:18px;margin-top:24px}
+.month{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border-radius:20px;padding:22px 24px;border:1px solid var(--line)}
+.month .when{font-family:Mitr,sans-serif;font-size:26px}
+.month .when small{display:block;font-family:Sarabun,sans-serif;font-size:18px;color:var(--soft)}
+.month p{margin:0}
+.duty{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.duty li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px}
+.duty svg{width:52px;height:52px}
+.duty b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:23px;margin-bottom:4px}
+.duty span{color:var(--soft);font-size:19px}
+.feat{display:grid;gap:14px;margin-top:24px}
+.feat details{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.feat summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 22px;min-height:64px}
+.feat summary::-webkit-details-marker{display:none}
+.feat summary:focus-visible{outline:3px solid var(--pea);outline-offset:-3px}
+.dot{width:22px;height:22px;border-radius:50%}
+.feat .name{font-size:22px;font-weight:700}
+.feat .n::after{content:"▾";color:var(--pea);font-size:22px}
+.feat details[open] .n::after{content:"▴"}
+.feat .body{padding:0 22px 20px 60px;font-size:19px}
+.feat .body ul{margin:0;padding-left:1.2em}
+.feat .body li{margin-bottom:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ctrl{font:inherit;font-size:18px;font-weight:600;min-height:48px;padding:8px 20px;border-radius:999px;border:2px solid color-mix(in srgb,var(--pandan) 70%,var(--ink));background:transparent;color:var(--ink);cursor:pointer}
+.ctrl:hover,.ctrl:focus-visible{background:var(--card);outline:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;margin-top:24px}
+.shot{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot button:focus-visible{outline:3px solid var(--pea);outline-offset:-3px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:16px 20px 20px;font-size:19px}
+.shot figcaption b{display:inline-block;font-family:Mitr,sans-serif;font-weight:500;font-size:17px;color:#fff;background:var(--pandan);padding:2px 10px;border-radius:8px;margin-right:8px}
+.shot figcaption span{color:var(--soft)}
+#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);width:100%}
+#lb::backdrop{background:rgba(0,0,0,.82)}
+#lb img{display:block;width:100%;height:auto;border-radius:12px}
+#lb p{color:#fff;margin:12px 4px 0;font-size:19px;max-width:none}
+#lb .x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;cursor:pointer}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:24px}
+.skill{border-left:6px solid var(--pink);background:var(--card);border-radius:4px 18px 18px 4px;padding:18px 22px}
+.skill h3{margin-bottom:6px}
+.skill p{margin:0;color:var(--soft);font-size:19px}
+.pdf{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0 12px;vertical-align:top;min-height:48px;padding:8px 22px;border-radius:12px;border:2px solid #fff;color:#fff;text-decoration:none;font-family:Mitr,sans-serif;font-size:20px}
+.pdf svg{width:22px;height:22px}
+.pdf:hover,.pdf:focus-visible{background:#fff;color:#1f6b45;outline:none}
+@page{size:A4;margin:10mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{zoom:.72!important;font-size:18px}nav,.fs,.tools,.pdf,#lb,.feat .n{display:none!important}.layer{animation:none}.card,.ux div,.month,.duty li,.feat details,.shot,.skill{break-inside:avoid}h2{break-after:avoid}.shot button{cursor:auto}}
+footer{background:var(--pandan);color:var(--pandanInk);font-size:18px}
+footer p{margin:0}
+.fs{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fs button{font:600 18px Mitr,sans-serif;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.fs button:focus-visible{outline:3px solid var(--pea)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:19px}.month{grid-template-columns:minmax(0,1fr);gap:6px}.hero p.lead{font-size:21px}.feat .body{padding-left:22px}}
+</style>
+</head>
+<body>
+<nav aria-label="ส่วนของหน้า"><div class="wrap">
+<a href="#overview">ภาพรวม</a><a href="#ux">ออกแบบ UX/UI</a><a href="#time">ระยะเวลา</a><a href="#role">บทบาท</a><a href="#work">งานที่ทำ</a><a href="#shots">ภาพจากเกม</a><a href="#skills">ทักษะ</a>
+</div></nav>
+
+<header class="hero band" id="overview"><div class="wrap">
+<div>
+<h1>สีสรรค์ (Sī-San)</h1>
+<p class="lead">เกมร้านขนมไทยแบบสบาย ๆ บนคอมพิวเตอร์ ผู้เล่นรับออเดอร์ ทำขนม แต่งจาน และเสิร์ฟให้ตรงกับความหมายและโอกาสของลูกค้า เล่นด้วยเมาส์อย่างเดียว ไม่มีเวลาจำกัด และไม่มีการลงโทษ</p>
+<span class="role">หัวหน้าโปรเจกต์ และหัวหน้าทีมโปรแกรมเมอร์</span>
+<a class="pdf" href="sisan-portfolio.pdf" download="Portfolio-SiSan.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ดาวน์โหลด PDF</a>
+<div class="figs">
+<div class="fig"><b>2 เดือนครึ่ง</b><span>12 ก.ย. – 25 พ.ย. 2026</span></div>
+<div class="fig"><b>204 commit</b><span>จากทั้งทีม 264 (77%)</span></div>
+<div class="fig"><b>6 เมนู</b><span>ขนมไทยที่ทำได้ครบทุกขั้น</span></div>
+</div>
+</div>
+<div class="cake" aria-label="แผนภาพชั้นขนม แสดงส่วนของเกมที่ทำ">
+<h3>งานของฉัน เรียงเป็นชั้นขนม</h3>
+<div class="note">ชั้นยิ่งหนา ยิ่งมี commit มาก</div>
+<div id="cake"></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>เกี่ยวกับเกม</h2>
+<div class="grid2">
+<div class="card"><h3>เล่นบนอะไร</h3><p>คอมพิวเตอร์ Windows ภาพแบบ 2 มิติ สร้างด้วย Unity ควบคุมด้วยการคลิก ลาก และหมุนล้อเมาส์</p></div>
+<div class="card"><h3>เมนูขนม</h3><p>บัวลอย ขนมชั้น วุ้นกรอบ ลูกชุบ เปียกปูน และลืมกลืน</p></div>
+<div class="card"><h3>เนื้อหาในเกม</h3><p>ขนมแต่ละอย่างมีความหมาย ลูกค้าแต่ละคนมีเรื่องราวและโอกาสพิเศษที่ต่างกัน</p></div>
+<div class="card"><h3>ทีม</h3><p>6 คน มีทั้งโปรแกรมเมอร์ นักออกแบบเกม และทีมวาดภาพ</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="ux"><div class="wrap">
+<h2>ออกแบบให้ทุกวัยเล่นได้สบาย</h2>
+<p>ผู้เล่นมีตั้งแต่เด็กจนถึงผู้สูงวัย ทุกการตัดสินใจด้าน UX/UI จึงยึดหลักว่าต้องอ่านง่าย ไม่เร่ง และไม่ทำให้รู้สึกผิด</p>
+<div class="ux" id="uxList"></div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+<h2>ระยะเวลาทำงาน</h2>
+<p>12 ก.ย. – 25 พ.ย. 2026 มี commit รวม 26 วัน ช่วงเดือนพฤศจิกายนเป็นช่วงที่ทำงานหนักที่สุด เพื่อเก็บรายละเอียดก่อนส่ง</p>
+<div class="months" id="months"></div>
+</div></section>
+
+<section class="band alt" id="role"><div class="wrap">
+<h2>บทบาทและความรับผิดชอบ</h2>
+<p>ดูแลทั้งการวางแผนงานของทีม และเขียนส่วนหลักของเกมด้วยตัวเอง</p>
+<ul class="duty" id="duty"></ul>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+<h2>งานที่ได้ทำ</h2>
+<p>งานหลักคือการทำขนมและการแต่งจาน ซึ่งเป็นหัวใจของเกม กดที่แต่ละหัวข้อเพื่อดูรายละเอียด</p>
+<div class="tools"><button class="ctrl" id="openAll" type="button">เปิดทั้งหมด</button><button class="ctrl" id="closeAll" type="button">ปิดทั้งหมด</button></div>
+<div class="feat" id="feat"></div>
+<p style="margin-top:22px">นอกจากนี้ยังสร้างเครื่องมือช่วยให้ทีมใส่ภาพและจัดฉากได้เร็วขึ้น และระบบทดลองเล่นอัตโนมัติที่ถ่ายภาพหน้าจอไว้ตรวจทุกครั้งก่อนส่งงาน</p>
+</div></section>
+
+<section class="band alt" id="shots"><div class="wrap">
+<h2>ภาพจากเกม</h2>
+<p>บรรยากาศในร้านและในครัวจากงานที่ได้ทำ กดที่ภาพเพื่อดูขนาดใหญ่</p>
+<div class="shots" id="shotList"></div>
+</div></section>
+<dialog id="lb" aria-label="ภาพขนาดใหญ่"><button class="x" type="button" aria-label="ปิด">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<section class="band" id="skills"><div class="wrap">
+<h2>ทักษะและเครื่องมือ</h2>
+<div class="skills" id="skillList"></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Portfolio โปรเจกต์สีสรรค์ (Sī-San) · จำนวน commit นับจากประวัติ Git ของโปรเจกต์ ณ 2 ธ.ค. 2026</p></div></footer>
+
+<div class="fs" role="group" aria-label="ขนาดตัวอักษร">
+<button type="button" id="fsDown" aria-label="ตัวอักษรเล็กลง">ก-</button>
+<button type="button" id="fsUp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button>
+</div>
+
+<script>
+{
+const feats=[
+{name:"เตรียมวัตถุดิบและทำขนม",w:70,c:"#7fc79a",items:["ท่าทางทำขนมด้วยเมาส์ ทั้งลากเท กดค้าง นวด คน ตัด และระบายสี","ใส่ภาพและการเคลื่อนไหวของการทำขนมครบทั้ง 6 เมนู","ชั้นวางวัตถุดิบแสดงเฉพาะของที่เมนูนั้นใช้","ของที่ต้องคลิกจะเรืองแสง ผู้เล่นรู้ทันทีว่าต้องทำอะไรต่อ"]},
+{name:"ภาชนะและการแต่งจาน",w:22,c:"#f3a6c3",items:["วางขนมและของตกแต่งได้ทีละชิ้น","หมุนด้วยล้อเมาส์ ปรับขนาด และซูมดูใกล้ ๆ","คลิกซ้ำเพื่อเลือกชิ้นที่วางซ้อนกันอยู่","ถังขยะมีการเคลื่อนไหวตอนทิ้งของ และออกแบบหน้าแต่งจานใหม่ทั้งหน้า"]},
+{name:"ลูกค้าและออเดอร์",w:12,c:"#a9bcf5",items:["ลูกค้าสั่งได้ทั้งแบบบอกชื่อขนม และแบบเล่าโอกาสให้ผู้เล่นเลือกเอง","ไม่ให้สั่งเมนูซ้ำเมื่อลูกค้าขอหลายอย่าง","บทพูดลงท้ายครับหรือค่ะตามตัวละคร"]},
+{name:"การเปิดร้านในแต่ละรอบ",w:10,c:"#f6d77c",items:["ร้านดำเนินตั้งแต่เปิดร้านจนส่งขนมให้ลูกค้าคนสุดท้าย","กดกระดิ่งเปิดร้าน แล้วลูกค้าเดินเข้ามาเอง","ซูมภาพด้วยล้อเมาส์ และปุ่มหยุดเกมพัก"]},
+{name:"บทสอนเล่นครั้งแรก",w:7,c:"#9fd9cf",items:["สอนทำบัวลอยตอนเปิดเกมครั้งแรก","รูปมือและเมาส์สาธิตท่าทางให้ดู","ถ้าผู้เล่นหยุดนิ่งสักครู่ เกมจะขึ้นคำใบ้ให้เอง"]},
+{name:"เล่นง่ายสำหรับทุกคน",w:5,c:"#f7c29b",items:["ตัวอักษรใหญ่สำหรับผู้เล่นสูงวัย","หน้าหยุดเกม ตั้งค่า และกล่องยืนยันก่อนออก","โหมดสาธิตสำหรับงานแสดง"]},
+{name:"เสียงและภาพ",w:5,c:"#c9b6ef",items:["ปรับเสียงเพลงและเสียงประกอบแยกกัน","ตั้งค่าขนาดหน้าจอ","ใส่เสียงประกอบ 63 เสียง"]},
+{name:"ของตกแต่งร้าน",w:5,c:"#b8e08f",items:["รายการของตกแต่งและการปลดล็อก","ปุ่มหน้าหลักอยู่ชิดขอบจอพอดีทุกขนาดหน้าจอ"]},
+{name:"ชื่อเสียงและรางวัล",w:4,c:"#ffb3a8",items:["ร้านเลื่อนระดับตามชื่อเสียง","แถวรางวัลจัดเรียงไม่ทับกัน","ตัวเลขด้านบนจอเป็นภาพตัวเลขที่เข้ากับธีม"]},
+{name:"บันทึกเกมอัตโนมัติ",w:2,c:"#d6d0c4",items:["บันทึกให้เอง ปิดเกมกลางคันแล้วกลับมาเล่นต่อได้","ปุ่มเริ่มเกมใหม่ในหน้าตั้งค่า"]},
+{name:"ส่วนอื่น ๆ",w:8,c:"#e7e2f8",items:["สมุดความรู้เรื่องขนมไทย อัลบั้มรูป และการแต่งร้าน","การเสิร์ฟและคำชมจากลูกค้า"]}
+];
+const ux=[
+{t:"เมาส์อย่างเดียว ไม่เร่ง ไม่ลงโทษ",d:"ทุกอย่างทำได้ด้วยการคลิก ลาก และหมุนล้อเมาส์ ไม่มีนาฬิกาจับเวลา และลูกค้าไม่ตำหนิผู้เล่น"},
+{t:"ตัวอักษรใหญ่ อ่านง่าย",d:"ขนาดตัวอักษรคิดเผื่อผู้สูงวัย ชื่อวัตถุดิบและรูปทรงต้องอยู่พอดีในการ์ด ไม่ล้น ไม่ถูกตัด"},
+{t:"ภาษาไทยต้องแสดงถูก",d:"แก้ปัญหาสระอำซ้อนวรรณยุกต์ ให้คำอย่าง “น้ำ” แสดงถูกต้อง ไม่กลายเป็น “น้า”"},
+{t:"บอกให้รู้ว่าต้องทำอะไรต่อ",d:"ของที่ต้องคลิกจะเรืองแสง มีรูปมือสาธิตท่าทาง และถ้าผู้เล่นหยุดนิ่ง เกมจะขึ้นคำใบ้ให้เอง"},
+{t:"หน้าจอไม่รก",d:"ชั้นวางแสดงเฉพาะวัตถุดิบที่เมนูนั้นใช้ และแถบด้านล่างบอกขั้นตอนพร้อมลำดับ เช่น 3 จาก 6"},
+{t:"แต่งจานได้อย่างใจ",d:"หมุนชิ้นขนมด้วยล้อเมาส์ ปรับขนาด ซูม และคลิกซ้ำเพื่อหยิบชิ้นที่ซ้อนอยู่ด้านล่าง"},
+{t:"ปรับตามผลทดลองเล่น",d:"จัดทดลองเล่นหลายรอบ แล้วนำความเห็นของผู้เล่นมาแก้หน้าจอและขั้นตอนที่ยังสับสน"},
+{t:"ทีมปรับหน้าตาได้เอง",d:"วางหน้าจอทุกหน้าไว้ในฉากล่วงหน้า ทีมออกแบบจึงขยับตำแหน่งและเปลี่ยนภาพได้โดยไม่ต้องแก้โค้ด"}
+];
+const months=[
+{m:"ก.ย. 2026",n:15,s:"วางโครงเกม",t:"การเปิดร้าน การทำขนม การแต่งจาน บันทึกเกมอัตโนมัติ และเสียง"},
+{m:"ต.ค. 2026",n:11,s:"เชื่อมทุกส่วน",t:"ลูกค้า การเสิร์ฟ คำชม บทสอนเล่น และใส่ภาพหน้าจอชุดแรก"},
+{m:"พ.ย. 2026",n:178,s:"ช่วงงานหนักที่สุด",t:"ใส่ภาพขนมครบ 6 เมนู ออกแบบหน้าแต่งจานใหม่ ปรับตามผลทดลองเล่น ทำโหมดสาธิต และเก็บรายละเอียดก่อนส่ง"}
+];
+const icon=p=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--pandan)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const duties=[
+{t:"ตัดสินใจแนวทางของเกม",d:"กำหนดวิธีสร้างหน้าจอและเก็บข้อมูลเมนู ให้ทีมเพิ่มขนมหรือเปลี่ยนภาพได้ง่าย",p:'<path d="M16 34l8-8 6 6 8-12"/>'},
+{t:"วางข้อตกลงของทีม",d:"เขียนกติกาการทำงาน เช่น ไม่เดาสิ่งที่ยังไม่ได้ตกลงกัน และเกมต้องไม่มีการจับเวลา",p:'<path d="M18 15h16v22H18z"/><path d="M22 22h8M22 28h8"/>'},
+{t:"แบ่งงานและตรวจงาน",d:"แบ่งเกมเป็นส่วนหลัก 7 ส่วนและส่วนเสริม 10 ส่วน แจกให้โปรแกรมเมอร์ และตรวจงานก่อนรวม",p:'<circle cx="19" cy="20" r="4"/><circle cx="33" cy="20" r="4"/><path d="M12 35c2-5 12-5 14 0M26 35c2-5 12-5 14 0"/>'},
+{t:"ลงมือทำเอง",d:"เขียนส่วนหลักของเกม ทั้งการทำขนม การแต่งจาน การบันทึกเกม และบทสอนเล่น",p:'<path d="M20 18l-7 8 7 8M32 18l7 8-7 8"/>'},
+{t:"รวมงานของทีม",d:"รวมงานของทุกคนไว้ทดลองก่อน แล้วค่อยนำเข้าเวอร์ชันหลัก",p:'<circle cx="18" cy="16" r="3"/><circle cx="18" cy="36" r="3"/><circle cx="34" cy="22" r="3"/><path d="M18 19v14M34 25c0 6-16 4-16 8"/>'},
+{t:"ดูแลคุณภาพ",d:"สร้างระบบทดลองเล่นอัตโนมัติ และจัดรอบให้ผู้เล่นจริงทดลองเล่น",p:'<path d="M16 27l7 7 13-15"/>'}
+];
+const shots=[
+{f:"01-shop",id:"หน้าร้าน",t:"หน้าร้านก่อนเปิด กดกระดิ่งเพื่อเริ่มรับลูกค้า"},
+{f:"02-order",id:"รับออเดอร์",t:"ลูกค้าเข้าร้านและสั่งขนม บทพูดตามเพศของลูกค้า"},
+{f:"03-color",id:"ทำขนม",t:"เลือกสีขนมจากวัตถุดิบธรรมชาติ ชั้นวางแสดงเฉพาะของที่เมนูใช้"},
+{f:"04-knead",id:"ทำขนม",t:"นวดแป้งบัวลอยด้วยการกดค้างแล้วขยับเมาส์ขึ้นลง"},
+{f:"05-steam",id:"ทำขนม",t:"เทขนมชั้นทีละชั้นแล้วนึ่ง ภาชนะเรืองแสงบอกว่าต้องคลิกตรงไหน"},
+{f:"06-paint",id:"ทำขนม",t:"ระบายสีลูกชุบด้วยพู่กัน จุ่มสีแล้วระบายส่วนที่ตรงกัน"},
+{f:"07-plating",id:"จัดจาน",t:"แต่งจานให้สวย หมุนด้วยล้อเมาส์ ปรับขนาดและซูมได้"},
+{f:"08-praise",id:"เสิร์ฟ",t:"เสิร์ฟแล้วลูกค้าชมตามความหมายของขนม"}
+];
+const skills=[
+{t:"การเขียนเกม",d:"C# และ Unity ทั้งระบบในเกม หน้าจอ และเครื่องมือช่วยทีม"},
+{t:"ออกแบบ UX/UI",d:"ออกแบบการควบคุมด้วยเมาส์ คำใบ้ และหน้าจอที่อ่านง่ายสำหรับทุกวัย"},
+{t:"วางโครงสร้างเกม",d:"แยกเนื้อหาเมนูออกจากโค้ด ทีมจึงเพิ่มขนมหรือปรับค่าได้เอง"},
+{t:"ทำงานเป็นทีม",d:"ใช้ Git รวมงานหลายคน แบ่งงาน ตรวจงาน และนำผลทดลองเล่นมาปรับเกม"},
+{t:"ภาษาไทยในเกม",d:"ทำให้ตัวอักษรไทยแสดงถูกต้องและสวยงามในทุกหน้าจอ"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("cake").innerHTML=feats.map((f,i)=>`<div class="layer" style="background:${f.c};height:${Math.round(34+f.w*2.6)}px;animation-delay:${i*60}ms"><span>${esc(f.name)}</span><em>${f.w} commit</em></div>`).join("");
+$("uxList").innerHTML=ux.map(u=>`<div><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p></div>`).join("");
+$("months").innerHTML=months.map(m=>`<div class="month"><div class="when">${esc(m.m)}<small>${esc(m.s)} · ${m.n} commit</small></div><p>${esc(m.t)}</p></div>`).join("");
+$("duty").innerHTML=duties.map(d=>`<li>${icon(d.p)}<div><b>${esc(d.t)}</b><span>${esc(d.d)}</span></div></li>`).join("");
+$("feat").innerHTML=feats.map((f,i)=>`<details${i<2?" open":""}><summary><span class="dot" style="background:${f.c}"></span><span class="name">${esc(f.name)}</span><span class="cnt">${f.w} commit <span class="n"></span></span></summary><div class="body"><ul>${f.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`).join("");
+$("shotList").innerHTML=shots.map((s,i)=>`<figure class="shot"><button type="button" data-i="${i}" aria-label="ดูภาพใหญ่: ${esc(s.t)}"><img src="img/${s.f}.jpg" width="1280" height="720" alt="${esc(s.t)}"></button><figcaption><b>${esc(s.id)}</b><span>${esc(s.t)}</span></figcaption></figure>`).join("");
+$("skillList").innerHTML=skills.map(s=>`<div class="skill"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
+const lb=$("lb");
+$("shotList").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const s=shots[+b.dataset.i];$("lbImg").src=`img/${s.f}.jpg`;$("lbImg").alt=s.t;$("lbCap").textContent=`${s.id} · ${s.t}`;try{lb.showModal()}catch(err){lb.setAttribute("open","")}});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+const all=o=>document.querySelectorAll("#feat details").forEach(d=>d.open=o);
+addEventListener("beforeprint",()=>all(true));
+if(location.hash==="#print")all(true);
+$("openAll").addEventListener("click",()=>all(true));
+$("closeAll").addEventListener("click",()=>all(false));
+let fs=100;
+try{fs=+localStorage.getItem("ss-fs")||100}catch(e){}
+const setFs=v=>{fs=Math.min(140,Math.max(90,v));document.body.style.zoom=fs/100;try{localStorage.setItem("ss-fs",fs)}catch(e){}};
+setFs(fs);
+$("fsUp").addEventListener("click",()=>setFs(fs+10));
+$("fsDown").addEventListener("click",()=>setFs(fs-10));
+const links=[...document.querySelectorAll("nav a")];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))},{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)spy.observe(t)});
+}
+</script>
+</body>
+</html>
